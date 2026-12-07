@@ -18,18 +18,19 @@ h1,h2,h3{font-family:Hahmlet,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR
 header{position:relative;background:var(--sky);padding-top:48px;overflow:hidden;transition:background 1s}
 header.storm{background:#93adbb}
 #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-h1{font-size:clamp(3.4rem,13vw,8rem);line-height:1;letter-spacing:-.03em}
+h1{font-size:clamp(2.4rem,17vw,8rem);line-height:1;letter-spacing:-.03em}
 .lead{margin:18px 0 22px;font-size:1.25rem;max-width:30em}
 .btn{display:inline-block;font-weight:700;padding:11px 22px;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none}
-.scene{display:block;width:100%;height:clamp(300px,42vw,520px);margin-top:-30px}
+.scene{--h:clamp(260px,min(43vw,100vh - 430px),560px);display:block;overflow:visible;height:var(--h);width:calc(var(--h)*1200/520);margin:-30px 0 0 50%;transform:translateX(-50%)}
 .scene text{font:700 24px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;fill:#fff}
 .water{fill:none;stroke:var(--foam);stroke-linecap:round;transition:stroke-width .6s}
 #sea{transition:transform 1.2s ease-out}
 .off{visibility:hidden}
 .panel{background:var(--ink);color:#fff;padding:32px 0 36px}
 header .wrap{position:relative;z-index:1}
-.controls{display:grid;grid-template-columns:1fr auto auto;gap:16px 36px;align-items:end}
-label{white-space:nowrap;font-weight:700;cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end}
+.controls label:first-child{flex:1 1 320px;min-width:0}
+label{font-weight:700;cursor:pointer}
 input{accent-color:#ff7b69;cursor:pointer}
 input[type=range]{display:block;width:100%;height:32px;margin:0}
 input[type=checkbox]{width:22px;height:22px;margin:0 10px 0 0;vertical-align:-4px}
@@ -48,7 +49,8 @@ h3{font-size:1.5rem;margin-bottom:8px}
 #more a{display:block;padding:14px 0;border-top:1px solid #b9cbd3;font-weight:700;overflow-wrap:anywhere}
 footer{margin-top:72px;background:var(--green);color:#fff;padding:44px 0}
 footer h2{margin-bottom:6px}
-@media(max-width:700px){.controls{grid-template-columns:auto auto;justify-content:space-between;gap:16px}input[type=checkbox]{margin-right:6px}.controls label:first-child{grid-column:1/-1}#say{min-height:5.1em}.work{grid-template-columns:1fr;gap:24px}.work svg{max-width:300px}.scene{margin-top:0}}
+@media(max-width:760px){#say{min-height:5.1em}.controls label:first-child{flex-basis:100%}.work{grid-template-columns:minmax(0,1fr);gap:24px}.work svg{max-width:300px}.scene{margin-top:0}}
+@media(max-width:560px){.scene{--h:92vw}.scene text{font-size:27px}#gl{transform:translate(440px,255px) scale(.62)}#gr{transform:translate(760px,255px) scale(.62)}#bl{transform:translate(365px,285px) scale(.53)}#br{transform:translate(835px,285px) scale(.53)}}
 </style>
 </head>
 <body>
@@ -58,22 +60,23 @@ footer h2{margin-bottom:6px}
     <h1>KangSan</h1>
     <p class="lead">Java와 Spring을 쓰는 주니어 백엔드 개발자입니다.</p>
   </div>
-  <svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="비가 산에 내려 강을 따라 바다로 흐르는 풍경. 요청이 늘면 강이 불고 바다가 차오릅니다.">
+  <svg class="scene" viewBox="0 0 1200 520" role="img" aria-label="비가 산에 내려 강을 따라 바다로 흐르는 풍경. 요청이 늘면 강이 불고 바다가 차오릅니다.">
     <defs>
       <pattern id="w" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 30a30 30 0 0 1 60 0M12 30a18 18 0 0 1 36 0" fill="none" stroke="#cfe3ea" stroke-width="4"/></pattern>
       <path id="m" d="M-190 330C-150 190-95 170-75 90-60 25-30 0 0 0S60 25 75 90C95 170 150 190 190 330Z"/>
       <path id="r" d="M-128 330C-105 235-62 200-46 120-36 70-20 50 0 50S36 70 46 120C62 200 105 235 128 330M-66 330C-50 270-28 230-20 170-14 130-8 110 0 110S14 130 20 170C28 230 50 270 66 330" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/>
+      <g id="p"><use href="#m"/><use href="#r"/></g>
     </defs>
     <circle cx="395" cy="95" r="42" fill="#d23a2a"/><circle cx="815" cy="95" r="42" fill="#f7fbfb"/>
-    <g fill="#2a5f93"><use href="#m" x="110" y="170"/><use href="#m" x="1090" y="170"/></g><use href="#r" x="110" y="170"/><use href="#r" x="1090" y="170"/>
+    <g fill="#2a5f93"><use href="#p" x="-370" y="170"/><use href="#p" x="-850" y="170"/><use href="#p" x="1570" y="170"/><use href="#p" x="2050" y="170"/><g id="bl" transform="translate(110 170)"><use href="#p"/></g><g id="br" transform="translate(1090 170)"><use href="#p"/></g></g>
     <g fill="#12304a"><use href="#m" transform="translate(600 45) scale(1.25)"/></g><use href="#r" transform="translate(600 45) scale(1.25)"/>
-    <g fill="#1d6e5b"><use href="#m" x="340" y="180"/><use href="#m" x="860" y="180"/></g><use href="#r" x="340" y="180"/><use href="#r" x="860" y="180"/>
-    <path d="M0 430Q300 385 600 420T1200 425V520H0Z" fill="#1d6e5b"/>
+    <g fill="#1d6e5b"><use href="#p" x="-130" y="180"/><use href="#p" x="-610" y="180"/><use href="#p" x="1330" y="180"/><use href="#p" x="1810" y="180"/><g id="gl" transform="translate(340 180)"><use href="#p"/></g><g id="gr" transform="translate(860 180)"><use href="#p"/></g></g>
+    <path d="M-3000 425H0Q300 385 600 420T1200 425H4200V520H-3000Z" fill="#1d6e5b"/>
     <path class="water" id="up" d="M600 85C600 150 530 170 545 225"/>
     <path class="water" id="down" d="M545 225C560 280 680 290 660 345S570 400 600 480"/>
     <g id="lake" class="off"><ellipse cx="548" cy="226" rx="62" ry="26" fill="#8cc4dc" stroke="#f7fbfb" stroke-width="5"/><path d="M498 250q50 22 100 0" fill="none" stroke="#d23a2a" stroke-width="13" stroke-linecap="round"/><text x="622" y="234">저수지</text></g>
     <g id="gate" class="off"><path d="M552 112h74v30h-74z" fill="#d23a2a"/><path d="M552 98v62M626 98v62M571 112v30M589 112v30M607 112v30" stroke="#f7fbfb" stroke-width="5"/><text x="638" y="158">수문</text></g>
-    <g id="sea"><path d="M0 462H1200V1000H0Z" fill="#2a5f93"/><path d="M0 460H1200V1000H0Z" fill="url(#w)"/><text x="600" y="505" text-anchor="middle" stroke="#2a5f93" stroke-width="12" stroke-linejoin="round" paint-order="stroke">데이터베이스</text></g>
+    <g id="sea"><path d="M-3000 462H4200V1000H-3000Z" fill="#2a5f93"/><path d="M-3000 460H4200V1000H-3000Z" fill="url(#w)"/><text x="600" y="505" text-anchor="middle" stroke="#2a5f93" stroke-width="12" stroke-linejoin="round" paint-order="stroke">데이터베이스</text></g>
   </svg>
 </header>
 <div class="panel"><div class="wrap">
