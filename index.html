@@ -4,153 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KangSan, 주니어 백엔드 개발자</title>
-<meta name="description" content="Java와 Spring을 쓰는 주니어 백엔드 개발자 KangSan의 포트폴리오">
+<meta name="description" content="수학을 전공한 주니어 백엔드 개발자 KangSan의 포트폴리오">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hahmlet/700.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700&amp;family=Gowun+Batang:wght@700&amp;display=swap">
 <style>
-:root{--sky:#cfe3ea;--ink:#12304a;--blue:#2a5f93;--green:#1d6e5b;--red:#d23a2a;--foam:#f7fbfb}
-*{box-sizing:border-box;margin:0}
-body{background:var(--foam);color:var(--ink);font:1.0625rem/1.7 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wrap{max-width:1080px;margin:auto;padding:0 24px}
-h1,h2,h3{font-family:Hahmlet,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-weight:700;line-height:1.25}
-header{position:relative;background:var(--sky);padding-top:48px;overflow:hidden;transition:background 1s}
-header.storm{background:#93adbb}
-#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-h1{font-size:clamp(2.4rem,17vw,8rem);line-height:1;letter-spacing:-.03em}
-.lead{margin:18px 0 22px;font-size:1.25rem;max-width:30em}
-.btn{display:inline-block;font-weight:700;padding:11px 22px;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none}
-.scene{--h:clamp(260px,min(43vw,100vh - 430px),560px);display:block;overflow:visible;height:var(--h);width:calc(var(--h)*1200/520);margin:-30px 0 0 50%;transform:translateX(-50%)}
-.scene text{font:700 24px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;fill:#fff}
-.water{fill:none;stroke:var(--foam);stroke-linecap:round;transition:stroke-width .6s}
-#sea{transition:transform 1.2s ease-out}
-.off{visibility:hidden}
-.panel{background:var(--ink);color:#fff;padding:32px 0 36px}
-header .wrap{position:relative;z-index:1}
-.controls{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end}
-.controls label:first-child{flex:1 1 320px;min-width:0}
-label{font-weight:700;cursor:pointer}
-input{accent-color:#ff7b69;cursor:pointer}
-input[type=range]{display:block;width:100%;height:32px;margin:0}
-input[type=checkbox]{width:22px;height:22px;margin:0 10px 0 0;vertical-align:-4px}
-#say{font-size:1.2rem;font-weight:700;min-height:3.4em;margin:22px 0 14px}
-dl{display:flex;flex-wrap:wrap;gap:6px 36px}
-dl div{display:flex;gap:10px}
-dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
-.note{margin-top:14px;font-size:.95rem;color:#c3d3df}
-section{padding:72px 0 0}
-h2{font-size:2rem;margin-bottom:24px}
-.work{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center}
-.work svg{width:100%;display:block;border-radius:6px}
-h3{font-size:1.5rem;margin-bottom:8px}
-.work p{max-width:36em;margin-bottom:14px}
-#more{padding:0;list-style:none;margin-top:32px}
-#more a{display:block;padding:14px 0;border-top:1px solid #b9cbd3;font-weight:700;overflow-wrap:anywhere}
-footer{margin-top:72px;background:var(--green);color:#fff;padding:44px 0}
-footer h2{margin-bottom:6px}
-@media(max-width:760px){#say{min-height:5.1em}.controls label:first-child{flex-basis:100%}.work{grid-template-columns:minmax(0,1fr);gap:24px}.work svg{max-width:300px}.scene{margin-top:0}}
-@media(max-width:560px){.scene{--h:92vw}.scene text{font-size:27px}#gl{transform:translate(440px,255px) scale(.62)}#gr{transform:translate(760px,255px) scale(.62)}#bl{transform:translate(365px,285px) scale(.53)}#br{transform:translate(835px,285px) scale(.53)}}
+body{margin:0}
+a{color:#11483a}a:hover{color:#a83a20}
+a:focus-visible{outline:4px solid #f26b4e;outline-offset:4px}
+#more a{display:block;padding:14px 0;border-top:1px solid #b9dfcd;font-size:22px;font-weight:700;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<header id="sky">
-  <canvas id="rain" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <h1>KangSan</h1>
-    <p class="lead">Java와 Spring을 쓰는 주니어 백엔드 개발자입니다.</p>
-  </div>
-  <svg class="scene" viewBox="0 0 1200 520" role="img" aria-label="비가 산에 내려 강을 따라 바다로 흐르는 풍경. 요청이 늘면 강이 불고 바다가 차오릅니다.">
-    <defs>
-      <pattern id="w" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 30a30 30 0 0 1 60 0M12 30a18 18 0 0 1 36 0" fill="none" stroke="#cfe3ea" stroke-width="4"/></pattern>
-      <path id="m" d="M-190 330C-150 190-95 170-75 90-60 25-30 0 0 0S60 25 75 90C95 170 150 190 190 330Z"/>
-      <path id="r" d="M-128 330C-105 235-62 200-46 120-36 70-20 50 0 50S36 70 46 120C62 200 105 235 128 330M-66 330C-50 270-28 230-20 170-14 130-8 110 0 110S14 130 20 170C28 230 50 270 66 330" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5"/>
-      <g id="p"><use href="#m"/><use href="#r"/></g>
-    </defs>
-    <circle cx="395" cy="95" r="42" fill="#d23a2a"/><circle cx="815" cy="95" r="42" fill="#f7fbfb"/>
-    <g fill="#2a5f93"><use href="#p" x="-370" y="170"/><use href="#p" x="-850" y="170"/><use href="#p" x="1570" y="170"/><use href="#p" x="2050" y="170"/><g id="bl" transform="translate(110 170)"><use href="#p"/></g><g id="br" transform="translate(1090 170)"><use href="#p"/></g></g>
-    <g fill="#12304a"><use href="#m" transform="translate(600 45) scale(1.25)"/></g><use href="#r" transform="translate(600 45) scale(1.25)"/>
-    <g fill="#1d6e5b"><use href="#p" x="-130" y="180"/><use href="#p" x="-610" y="180"/><use href="#p" x="1330" y="180"/><use href="#p" x="1810" y="180"/><g id="gl" transform="translate(340 180)"><use href="#p"/></g><g id="gr" transform="translate(860 180)"><use href="#p"/></g></g>
-    <path d="M-3000 425H0Q300 385 600 420T1200 425H4200V520H-3000Z" fill="#1d6e5b"/>
-    <path class="water" id="up" d="M600 85C600 150 530 170 545 225"/>
-    <path class="water" id="down" d="M545 225C560 280 680 290 660 345S570 400 600 480"/>
-    <g id="lake" class="off"><ellipse cx="548" cy="226" rx="62" ry="26" fill="#8cc4dc" stroke="#f7fbfb" stroke-width="5"/><path d="M498 250q50 22 100 0" fill="none" stroke="#d23a2a" stroke-width="13" stroke-linecap="round"/><text x="622" y="234">저수지</text></g>
-    <g id="gate" class="off"><path d="M552 112h74v30h-74z" fill="#d23a2a"/><path d="M552 98v62M626 98v62M571 112v30M589 112v30M607 112v30" stroke="#f7fbfb" stroke-width="5"/><text x="638" y="158">수문</text></g>
-    <g id="sea"><path d="M-3000 462H4200V1000H-3000Z" fill="#2a5f93"/><path d="M-3000 460H4200V1000H-3000Z" fill="url(#w)"/><text x="600" y="505" text-anchor="middle" stroke="#2a5f93" stroke-width="12" stroke-linejoin="round" paint-order="stroke">데이터베이스</text></g>
-  </svg>
-</header>
-<div class="panel"><div class="wrap">
-  <div class="controls">
-    <label>비를 내려 보세요<input id="traffic" type="range" min="20" max="800" step="20" value="60"></label>
-    <label><input id="cache" type="checkbox">저수지 (캐시)</label>
-    <label><input id="limit" type="checkbox">수문 (요청 제한)</label>
-  </div>
-  <p id="say" role="status"></p>
-  <dl>
-    <div><dt>들어온 요청</dt><dd id="in"></dd></div>
-    <div><dt>DB가 받은 요청</dt><dd id="db"></dd></div>
-    <div><dt>돌려보낸 요청 (429)</dt><dd id="no"></dd></div>
-    <div><dt>실패한 요청 (503)</dt><dd id="bad"></dd></div>
-  </dl>
-  <p class="note">모두 1초 기준입니다. DB는 100건까지 처리하고, 캐시는 요청의 80%에 대신 답한다고 단순하게 가정했습니다.</p>
-</div></div>
-<main class="wrap">
-  <section>
-    <h2>프로젝트</h2>
-    <div class="work">
-      <svg viewBox="0 0 300 220" aria-hidden="true"><path fill="#ffc933" d="M0 0h300v220H0z"/><path fill="#d23a2a" d="M0 0h300v26H0zM0 190h300v30H0z"/><path d="M150 26v40M150 66l-42 26 8 42M150 66l42 26-8 42" fill="none" stroke="#12304a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g fill="#8f5a33"><circle cx="125" cy="118" r="13"/><circle cx="175" cy="118" r="13"/><circle cx="150" cy="145" r="38"/></g><ellipse cx="150" cy="156" rx="16" ry="12" fill="#efcfa8"/><g fill="#12304a"><circle cx="136" cy="140" r="4"/><circle cx="164" cy="140" r="4"/><ellipse cx="150" cy="151" rx="5" ry="3.5"/></g></svg>
-      <div>
-        <h3>인형뽑기</h3>
-        <p>브라우저에서 바로 하는 뽑기 게임입니다. 인형 8종이 서로 부딪히며 쌓이고, 집게가 인형 한가운데에 가까울수록 잘 잡힙니다. 뽑은 인형은 브라우저에 저장됩니다.</p>
-        <p>JavaScript와 Canvas로 만들었고, 외부 라이브러리는 쓰지 않았습니다.</p>
-        <a class="btn" href="/pick/">게임 하기</a>
-      </div>
+<div style="background:#fff;color:#11483a;font-family:'Gothic A1',sans-serif;font-size:18px;line-height:1.7;word-break:keep-all">
+  <header style="background:#dff3e9">
+    <div style="box-sizing:border-box;max-width:1180px;margin:0 auto;padding-left:clamp(16px,3vw,32px);padding-right:clamp(16px,3vw,32px);padding-top:clamp(48px,7vw,88px)">
+      <h1 style="margin:0;font-family:'Gowun Batang',serif;font-size:clamp(60px,14vw,184px);line-height:1;letter-spacing:-.04em">KangSan</h1>
+      <p style="margin:16px 0 28px;font-size:clamp(20px,2.4vw,28px);line-height:1.5">수학을 전공한 주니어 백엔드 개발자입니다.</p>
     </div>
-    <ul id="more"></ul>
+    <svg viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" style="display:block;width:100%;height:clamp(90px,15vw,200px);margin-bottom:-1px"><path d="M0 160V112C90 112 120 46 200 46S300 106 370 106 470 8 560 8 680 100 750 100 850 42 920 42 1030 112 1200 92V160Z" fill="#11483a"></path></svg>
+  </header>
+  <section style="background:#11483a;color:#fff"><div style="box-sizing:border-box;max-width:1180px;margin:0 auto;padding-left:clamp(16px,3vw,32px);padding-right:clamp(16px,3vw,32px);padding-top:32px;padding-bottom:64px"><h2 style="margin:0 0 20px;font-family:'Gowun Batang',serif;font-size:clamp(34px,5vw,60px);line-height:1.2">프로필</h2><dl style="margin:0;border-bottom:1px solid #4f8573"><div style="display:flex;flex-wrap:wrap;gap:0 24px;padding:14px 0;border-top:1px solid #4f8573"><dt style="flex:1 1 140px;color:#bfe8d4">이름</dt><dd style="margin:0;flex:4 1 260px;min-width:0;font-size:21px;line-height:1.5;font-weight:700">KangSan</dd></div><div style="display:flex;flex-wrap:wrap;gap:0 24px;padding:14px 0;border-top:1px solid #4f8573"><dt style="flex:1 1 140px;color:#bfe8d4">학력</dt><dd style="margin:0;flex:4 1 260px;min-width:0;font-size:21px;line-height:1.5;font-weight:700">한국외국어대학교 수학과</dd></div><div style="display:flex;flex-wrap:wrap;gap:0 24px;padding:14px 0;border-top:1px solid #4f8573"><dt style="flex:1 1 140px;color:#bfe8d4">분야</dt><dd style="margin:0;flex:4 1 260px;min-width:0;font-size:21px;line-height:1.5;font-weight:700">백엔드 개발</dd></div><div style="display:flex;flex-wrap:wrap;gap:0 24px;padding:14px 0;border-top:1px solid #4f8573"><dt style="flex:1 1 140px;color:#bfe8d4">기술</dt><dd style="margin:0;flex:4 1 260px;min-width:0;font-size:21px;line-height:1.5;font-weight:700">Java, Spring Boot, JPA, MySQL</dd></div></dl></div></section>
+  <section style="box-sizing:border-box;max-width:1180px;margin:0 auto;padding-left:clamp(16px,3vw,32px);padding-right:clamp(16px,3vw,32px);padding-top:80px;padding-bottom:80px"><h2 style="margin:0 0 32px;font-family:'Gowun Batang',serif;font-size:clamp(34px,5vw,60px);line-height:1.2">프로젝트</h2>
+    <div style="display:flex;flex-direction:column;gap:64px"><article style="display:flex;flex-wrap:wrap;flex-direction:row;gap:24px 56px;align-items:center">
+      <div style="flex:1 1 260px;max-width:420px;min-width:0"><svg viewBox="0 0 300 300" aria-hidden="true" style="display:block;width:100%"><rect width="300" height="300" fill="#11483a"></rect><path d="M-10 90L310 40M-10 220L310 180M70-10L110 310M210-10L240 310M-10 150L130 310" stroke="#2f7a64" stroke-width="14" fill="none"></path><g transform="translate(90 150) scale(1)"><path d="M0 0C-10-22-34-34-34-62a34 34 0 0 1 68 0C34-34 10-22 0 0Z" fill="#ffb457"></path><path d="M-9-77v30l26-15z" fill="#11483a"></path></g><g transform="translate(222 118) scale(1.35)"><path d="M0 0C-10-22-34-34-34-62a34 34 0 0 1 68 0C34-34 10-22 0 0Z" fill="#ffb457"></path><path d="M-9-77v30l26-15z" fill="#11483a"></path></g><g transform="translate(168 262) scale(0.9)"><path d="M0 0C-10-22-34-34-34-62a34 34 0 0 1 68 0C34-34 10-22 0 0Z" fill="#ffb457"></path><path d="M-9-77v30l26-15z" fill="#11483a"></path></g></svg></div>
+      <div style="flex:2 1 320px;min-width:0"><h3 style="margin:0 0 10px;font-family:'Gowun Batang',serif;font-size:clamp(30px,4.4vw,52px);line-height:1.2">K-POP SPOT</h3><p style="margin:0 0 10px;font-size:22px;font-weight:700">뮤직비디오 촬영지와 공연을 지도에서 찾는 웹서비스입니다.</p><p style="margin:0 0 10px">촬영지 39곳, 뮤직비디오 43편, 공연 13건을 4개 언어로 찾을 수 있습니다. 출처를 확인한 데이터만 보여 줍니다.</p><p style="margin:0">Java 21, Spring Boot, JPA, MySQL, MapLibre</p><a href="/kpop-spot/" style="display:inline-block;margin-top:14px;padding:11px 22px;font-weight:700;text-decoration:none;background:#11483a;color:#fff">체험판 보기</a><p style="margin:8px 0 0;font-size:16px">Spring 서버 대신 저장된 데이터로 보여 주는 체험판입니다.</p></div>
+    </article><article style="display:flex;flex-wrap:wrap;flex-direction:row-reverse;gap:24px 56px;align-items:center">
+      <div style="flex:1 1 260px;max-width:420px;min-width:0"><svg viewBox="0 0 300 300" aria-hidden="true" style="display:block;width:100%"><rect width="300" height="300" fill="#ffb457"></rect><rect x="18.0" y="125.0" width="15" height="50" rx="7.5" fill="#11483a"></rect><rect x="42.5" y="95.0" width="15" height="110" rx="7.5" fill="#11483a"></rect><rect x="67.0" y="60.0" width="15" height="180" rx="7.5" fill="#11483a"></rect><rect x="91.5" y="105.0" width="15" height="90" rx="7.5" fill="#11483a"></rect><rect x="116.0" y="35.0" width="15" height="230" rx="7.5" fill="#11483a"></rect><rect x="140.5" y="75.0" width="15" height="150" rx="7.5" fill="#11483a"></rect><rect x="165.0" y="20.0" width="15" height="260" rx="7.5" fill="#fff"></rect><rect x="189.5" y="90.0" width="15" height="120" rx="7.5" fill="#fff"></rect><rect x="214.0" y="50.0" width="15" height="200" rx="7.5" fill="#fff"></rect><rect x="238.5" y="115.0" width="15" height="70" rx="7.5" fill="#fff"></rect><rect x="263.0" y="130.0" width="15" height="40" rx="7.5" fill="#fff"></rect></svg></div>
+      <div style="flex:2 1 320px;min-width:0"><h3 style="margin:0 0 10px;font-family:'Gowun Batang',serif;font-size:clamp(30px,4.4vw,52px);line-height:1.2">MusicFlow</h3><p style="margin:0 0 10px;font-size:22px;font-weight:700">음원을 올리면 변환해서 브라우저로 들려주는 로컬 음악 라이브러리입니다.</p><p style="margin:0 0 10px">FFmpeg 변환을 비동기로 처리하고, 멈춘 작업은 5분마다 찾아 정리합니다. 원하는 위치부터 재생할 수 있습니다.</p><p style="margin:0">Java 21, Spring MVC, JPA, PostgreSQL, FFmpeg</p></div>
+    </article><article style="display:flex;flex-wrap:wrap;flex-direction:row;gap:24px 56px;align-items:center">
+      <div style="flex:1 1 260px;max-width:420px;min-width:0"><svg viewBox="0 0 300 300" aria-hidden="true" style="display:block;width:100%"><rect width="300" height="300" fill="#bfe8d4"></rect><path d="M45 90L125 60M45 90L125 120M45 90L125 180M45 90L125 240M45 150L125 60M45 150L125 120M45 150L125 180M45 150L125 240M45 210L125 60M45 210L125 120M45 210L125 180M45 210L125 240M125 60L195 90M125 60L195 150M125 60L195 210M125 120L195 90M125 120L195 150M125 120L195 210M125 180L195 90M125 180L195 150M125 180L195 210M125 240L195 90M125 240L195 150M125 240L195 210M195 90L250 150M195 150L250 150M195 210L250 150" stroke="#6cab93" stroke-width="3"></path><circle cx="45" cy="90" r="14" fill="#11483a"></circle><circle cx="45" cy="150" r="14" fill="#11483a"></circle><circle cx="45" cy="210" r="14" fill="#11483a"></circle><circle cx="125" cy="60" r="14" fill="#11483a"></circle><circle cx="125" cy="120" r="14" fill="#11483a"></circle><circle cx="125" cy="180" r="14" fill="#11483a"></circle><circle cx="125" cy="240" r="14" fill="#11483a"></circle><circle cx="195" cy="90" r="14" fill="#11483a"></circle><circle cx="195" cy="150" r="14" fill="#11483a"></circle><circle cx="195" cy="210" r="14" fill="#11483a"></circle><path d="M212 150L250 112L288 150H278V190H222V150Z" fill="#11483a"></path><path d="M241 165h18v25h-18z" fill="#bfe8d4"></path></svg></div>
+      <div style="flex:2 1 320px;min-width:0"><h3 style="margin:0 0 10px;font-family:'Gowun Batang',serif;font-size:clamp(30px,4.4vw,52px);line-height:1.2">동대문구 집값 DNN 분석</h3><p style="margin:0 0 10px;font-size:22px;font-weight:700">동대문구 아파트 실거래가를 예측하는 심층 신경망입니다.</p><p style="margin:0 0 10px">전용면적, 층수, 건축년도로 가격을 예측합니다. 결정계수(R²) 0.85, 평균 제곱근 오차(RMSE) 약 1억 7,700만 원입니다.</p><p style="margin:0">Python, TensorFlow</p><a href="/realstate/" style="display:inline-block;margin-top:14px;padding:11px 22px;font-weight:700;text-decoration:none;background:#11483a;color:#fff">분석 보기</a></div>
+    </article>
+      <ul id="more" style="list-style:none;margin:0;padding:0"></ul>
+    </div>
   </section>
-</main>
-<footer><div class="wrap">
-  <h2>연락처</h2>
-  <p>코드와 작업 기록은 <a href="https://github.com/dangggul">GitHub @dangggul</a>에 있습니다.</p>
-</div></footer>
+</div>
 <script>
-const $=s=>document.querySelector(s),CAP=100;
-let rain=60;
-function update(){
-  const n=rain=+$('#traffic').value,cache=$('#cache').checked,limit=$('#limit').checked,miss=cache?.2:1;
-  const pass=limit?Math.min(n,CAP/miss):n,db=Math.round(pass*miss),no=n-pass,bad=Math.max(0,db-CAP);
-  $('#in').textContent=n+'건';$('#db').textContent=db+'건';$('#no').textContent=no+'건';$('#bad').textContent=bad+'건';
-  $('#say').textContent=bad?'홍수입니다. DB가 감당하지 못해 요청이 실패합니다. '+(cache?'저수지도 넘쳤으니 수문을 달아 보세요.':'저수지를 만들거나 수문을 달아 보세요.')
-    :no?'수문이 넘치는 요청을 돌려보내 서버를 지켰습니다.'+(cache?'':' 저수지를 만들면 더 많이 받을 수 있습니다.')
-    :n>CAP?'저수지가 대신 답해서 DB가 여유롭습니다. 비를 더 내려 보세요.':'평온합니다. 모든 요청을 처리하고 있습니다.';
-  $('#up').style.strokeWidth=10+pass/16;$('#down').style.strokeWidth=10+db/16;
-  $('#sea').style.transform='translateY('+-(bad?60+bad/3.6:db/8)+'px)';
-  $('#lake').classList.toggle('off',!cache);$('#gate').classList.toggle('off',!limit);
-  $('#sky').classList.toggle('storm',n>300);
-  if(still)draw();
-}
-const cv=$('#rain'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const drops=Array.from({length:400},()=>[Math.random(),Math.random(),.6+Math.random()*.6]);
-function draw(t=0){
-  const w=cv.clientWidth,h=cv.clientHeight;
-  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
-  c.clearRect(0,0,w,h);c.strokeStyle='#2a5f93';c.globalAlpha=.55;c.lineWidth=2;c.beginPath();
-  for(const [x,y,v] of drops.slice(0,rain/2*Math.min(1,w/900+.2))){
-    const Y=(y+t*v/1100)%1*(h+30)-30,X=x*w;c.moveTo(X,Y);c.lineTo(X-3,Y+18*v);
-  }
-  c.stroke();
-}
-for(const e of document.querySelectorAll('input'))e.addEventListener('input',update);
-update();
-if(still)addEventListener('resize',()=>draw());
-else requestAnimationFrame(function loop(t){if(scrollY<cv.clientHeight)draw(t);requestAnimationFrame(loop);});
-// 새 폴더에 index.html을 올리면 프로젝트 목록에 자동으로 추가됩니다.
+// 새 폴더에 index.html을 올리면 프로젝트 아래에 자동으로 추가됩니다.
+const shown=['realstate','kpop-spot'];
 fetch('/folders.txt').then(r=>r.ok?r.text():'').then(t=>t.split('\n').filter(Boolean)
-  .map(p=>p.replace(/^\.\//,'').replace(/\/index\.html$/,'')).filter(p=>p!=='pick').sort()
+  .map(p=>p.replace(/^\.\//,'').replace(/\/index\.html$/,'')).filter(p=>!shown.includes(p.split('/')[0])).sort()
   .forEach(p=>{
     const li=document.createElement('li'),a=document.createElement('a');
     a.href='/'+p.split('/').map(encodeURIComponent).join('/')+'/';a.textContent=p.normalize('NFC');
-    li.append(a);$('#more').append(li);
+    li.append(a);document.querySelector('#more').append(li);
   })).catch(()=>{});
 </script>
 </body>

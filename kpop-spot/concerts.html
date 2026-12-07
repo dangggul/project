@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concert map | K-POP SPOT</title>
+  <link rel="canonical" href="/kpop-spot/?mapMode=concerts">
+  <script>
+    const destination = new URL("/kpop-spot/", window.location.origin);
+    destination.search = window.location.search;
+    destination.searchParams.set("mapMode", "concerts");
+    window.location.replace(destination);
+  </script>
+</head>
+<body>
+  <a href="/kpop-spot/?mapMode=concerts">Open the concert map</a>
+</body>
+</html>

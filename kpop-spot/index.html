@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-i18n-attr="content:meta.explore.description" content="Find verified K-pop music video filming locations in Seoul and across Korea, jump to the exact scene, and catch concerts in Seoul during your trip.">
+  <meta name="theme-color" content="#15102a">
+  <title data-i18n="meta.explore.title">Explore Korea | K-POP SPOT</title>
+  <link rel="icon" href="/kpop-spot/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/kpop-spot/css/fonts.css">
+  <link rel="stylesheet" href="/kpop-spot/css/main.css?v=encore">
+  <link rel="stylesheet" href="/kpop-spot/css/map.css?v=encore">
+</head>
+<body class="map-page">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/kpop-spot/"><span class="brand-mark" aria-hidden="true"></span>K-POP <b>SPOT</b></a>
+    <nav aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+      <a href="/kpop-spot/" aria-current="page" data-i18n="nav.explore">Explore</a>
+      <a href="/kpop-spot/?mapMode=concerts" data-i18n="nav.concerts">Concerts</a>
+      <a href="/kpop-spot/about.html" data-i18n="nav.about">About</a>
+    </nav>
+    <p class="tagline" data-i18n-html="tagline"><em>Watch the scene.</em> Visit the place. Catch the show.</p>
+    <label class="lang-menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sr-only" data-i18n="lang.label">Language</span><select id="lang-select"><option value="en">English</option></select></label>
+  </header>
+  <main id="main" class="explore" data-sheet="collapsed">
+    <h1 id="page-title" class="sr-only" data-i18n="explore.title">Explore Korea</h1>
+    <h2 id="browse-title" class="sr-only">Find filming spots and concerts</h2>
+    <aside class="rail" aria-label="Search and results" data-i18n-attr="aria-label:rail.label">
+      <form id="filters" class="rail-head" aria-label="Filter map results" data-i18n-attr="aria-label:filters.label" data-mode="both">
+        <div class="search-row">
+          <div class="field keyword-field">
+            <label for="keyword" class="sr-only" data-i18n="search.label">Search music videos</label>
+            <div class="search-input">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="keyword" placeholder="Search artist, song or place" data-i18n-attr="placeholder:search.placeholder" maxlength="120" autocomplete="off">
+            </div>
+          </div>
+          <button type="button" id="toggle-filters" class="filters-toggle" aria-controls="filter-panel" aria-expanded="true" data-i18n="filters.toggle">Filters</button>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Map layers" data-i18n-attr="aria-label:mode.label">
+          <button type="button" data-map-mode="both" aria-pressed="true" data-i18n="mode.both">All</button>
+          <button type="button" data-map-mode="filming" aria-pressed="false" data-i18n="mode.filming">Music videos</button>
+          <button type="button" data-map-mode="concerts" aria-pressed="false" data-i18n="mode.concerts">Concerts</button>
+        </div>
+        <div class="field artist-field">
+          <span class="field-label" id="artist-label" data-i18n="artist.label">Artist</span>
+          <div class="chips" id="artist-chips" role="group" aria-labelledby="artist-label">
+            <button type="button" id="artist-filter" class="chip more-chip" aria-expanded="false" aria-controls="artist-picker" data-i18n="artist.allArtists">All artists</button>
+          </div>
+          <div id="artist-picker" class="artist-picker" hidden>
+            <label for="artist-query" data-i18n="artist.find">Find an artist</label>
+            <input type="search" id="artist-query" maxlength="120" autocomplete="off">
+            <p id="artist-status" role="status"></p>
+            <ul id="artist-options" aria-label="Matching artists" data-i18n-attr="aria-label:artist.matching"></ul>
+          </div>
+        </div>
+        <div id="filter-panel" class="filter-panel">
+          <div class="field-row">
+            <div class="field district-field">
+              <label for="district" class="field-label" data-i18n="district.label">Area</label>
+              <select id="district"><option value="" data-i18n="district.all">All areas</option></select>
+            </div>
+            <button type="reset" class="clear-button" data-i18n="filters.clear">Clear filters</button>
+          </div>
+          <fieldset class="trip-dates" data-concert-filter hidden>
+            <legend class="field-label" data-i18n="dates.legend">Concert dates</legend>
+            <div class="presets" role="group" aria-label="Quick date ranges" data-i18n-attr="aria-label:dates.quick">
+              <button type="button" class="chip" data-preset="7" data-i18n="dates.next7">Next 7 days</button>
+              <button type="button" class="chip" data-preset="30" data-i18n="dates.next30">Next 30 days</button>
+            </div>
+            <div class="date-fields">
+              <div class="field">
+                <label for="from" data-i18n="dates.from">From</label>
+                <input type="date" id="from" min="0001-01-01" max="9999-12-31" aria-describedby="date-error">
+              </div>
+              <div class="field">
+                <label for="to" data-i18n="dates.through">Through</label>
+                <input type="date" id="to" min="0001-01-01" max="9999-12-31" aria-describedby="date-error">
+              </div>
+            </div>
+            <p id="date-error" role="status" class="date-error" hidden></p>
+          </fieldset>
+        </div>
+      </form>
+      <section class="results" aria-labelledby="results-title" id="results-section">
+        <div class="list-head">
+          <button type="button" id="toggle-results" class="sheet-handle" aria-controls="result-body" aria-expanded="true"><span class="sr-only" data-i18n="results.show">Show results list</span></button>
+          <h3 id="results-title" tabindex="-1">Filming spots &amp; concerts</h3>
+          <span id="result-count" class="result-count" hidden></span>
+          <span class="trust-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.6 4.4l3.2-.1 1 3 2.6 1.9-1 3.1 1 3-2.6 1.9-1 3-3.2-.1L12 21.5l-2.6-1.9-3.2.1-1-3L2.6 14.9l1-3-1-3.1 2.6-1.9 1-3 3.2.1z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span data-i18n="results.trust">Sources checked</span></span>
+        </div>
+        <p id="list-announcement" class="sr-only" role="status"></p>
+        <div class="result-body" id="result-body" aria-busy="true">
+          <div id="list-state" class="state-card"><span class="state-symbol" aria-hidden="true"></span><p id="list-message" data-i18n="results.loading.filming">Loading filming spots…</p><button type="button" id="list-retry" class="secondary-button" hidden data-i18n="common.tryAgain">Try again</button></div>
+          <ul id="location-list" class="location-list"></ul>
+        </div>
+        <noscript><p class="noscript">Enable JavaScript to search filming spots and open the map.</p></noscript>
+      </section>
+    </aside>
+    <section class="map-stage" aria-label="Korea map" data-i18n-attr="aria-label:map.stage">
+      <div id="map" role="region" aria-label="Interactive map of Korea" data-i18n-attr="aria-label:map.region"></div>
+      <p id="map-message" class="map-message" role="status" data-loading data-i18n="map.loading">Loading map…</p>
+      <button type="button" id="map-fullscreen" class="map-tool map-fullscreen" aria-pressed="false" aria-label="Full screen" data-i18n-attr="aria-label:map.fullscreen">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+      <div class="map-legends" aria-label="Map legend" data-i18n-attr="aria-label:map.legend">
+        <span class="map-legend" data-legend="location"><span class="legend-pin" aria-hidden="true"></span><span data-i18n="map.legendVideo">Music video</span></span>
+        <span class="map-legend" data-legend="concert"><span class="legend-pin venue" aria-hidden="true"></span><span data-i18n="map.legendVenue">Concert venue</span></span>
+      </div>
+      <p class="map-attribution"><a href="https://openfreemap.org/">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> <span data-i18n="map.dataFrom">Data from</span> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+    </section>
+    <section id="location-panel" class="detail-panel" tabindex="-1" aria-labelledby="detail-title" hidden>
+      <div class="detail-head">
+        <div class="detail-heading">
+          <p id="detail-kicker" class="kicker"></p>
+          <h2 id="detail-title" tabindex="-1" data-i18n="detail.spotDetails">Filming spot details</h2>
+          <p id="detail-subtitle" class="detail-subtitle" lang="ko" hidden></p>
+        </div>
+        <button type="button" id="detail-close" class="icon-button" aria-label="Close details" data-i18n-attr="aria-label:detail.close">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p id="detail-status" class="detail-status" role="status"></p>
+      <div id="detail-content" class="detail-content"></div>
+    </section>
+  </main>
+  <div id="startup-failure" class="startup-failure" role="alert" hidden>
+    <p data-i18n="startup.failed">The map app could not start.</p>
+    <a href="" data-i18n="startup.reload">Reload map</a>
+  </div>
+  <noscript>
+    <style>#map-message { display: none; }</style>
+    <p class="startup-failure">Enable JavaScript to open the map and search filming spots.</p>
+  </noscript>
+  <script>
+    const mapStatus = document.querySelector("#map-message");
+    const failure = document.querySelector("#startup-failure");
+
+    function showStartupFailure() {
+      mapStatus.hidden = true;
+      failure.hidden = false;
+    }
+
+    if (window.location.protocol === "file:") {
+      showStartupFailure();
+      failure.querySelector("p").textContent = "Open K-POP SPOT from its local development server.";
+      failure.querySelector("a").href = "http://localhost:8081/";
+      failure.querySelector("a").textContent = "Open local server";
+    } else {
+      const startupDeadline = setTimeout(showStartupFailure, 8000);
+      import("/kpop-spot/js/app.js?v=encore").then(() => {
+        clearTimeout(startupDeadline);
+        if (!failure.hidden) {
+          failure.hidden = true;
+          if ("loading" in mapStatus.dataset) mapStatus.hidden = false;
+        }
+      }).catch(() => {
+        clearTimeout(startupDeadline);
+        showStartupFailure();
+      });
+    }
+  </script>
+</body>
+</html>

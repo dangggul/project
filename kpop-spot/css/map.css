@@ -1,0 +1,71 @@
+/* Map stage. OpenFreeMap Liberty, simplified at runtime (js/map/mapStyle.js): no POIs, English labels, toned-down
+   roads so pins and panels lead; attribution stays visible at all times (approved 2026-12-02). */
+#map { position: absolute; inset: 0; background: #e9e7ee; font: inherit; }
+.map-stage .maplibregl-map { font: inherit; background: #e9e7ee; }
+.map-message { position: absolute; z-index: 600; bottom: 4.5rem; left: 50%; transform: translateX(-50%); max-width: calc(100% - 6rem); width: max-content;
+  padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: var(--shadow); font-size: 14px; text-align: center; pointer-events: none; }
+.map-attribution { position: absolute; z-index: 650; right: 0; bottom: 0; padding: 3px 8px; border-top-left-radius: 8px; background: #ffffffee; color: #292436; font-size: 12px; }
+.map-attribution a { color: inherit; text-decoration: underline; }
+
+/* Controls: one group at the top right */
+.map-stage .maplibregl-ctrl-top-right { right: 14px; top: 14px; }
+.map-stage .maplibregl-ctrl-top-right .maplibregl-ctrl { margin: 0; }
+.map-stage .maplibregl-ctrl-group { overflow: hidden; border: 1px solid var(--field); border-radius: 12px; box-shadow: 0 2px 8px #15102a1a; }
+.map-stage .maplibregl-ctrl-group button { width: 40px; height: 40px; }
+.map-stage .maplibregl-ctrl-group button:not(:disabled):hover { background-color: var(--paper); }
+.map-stage .maplibregl-ctrl-group button + button { border-top-color: var(--line); }
+.map-tool { position: absolute; z-index: 700; right: 14px; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--field); border-radius: 12px; background: white; box-shadow: 0 2px 8px #15102a1a; font-size: 18px; }
+.map-tool:hover { background: var(--paper); }
+.map-fullscreen { top: 104px; }
+.map-fullscreen[aria-pressed="true"] { background: var(--night); border-color: var(--night); color: white; }
+
+/* Legend: what each pin shape means */
+.map-legends { position: absolute; z-index: 650; left: 14px; bottom: 30px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.map-legend { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 7px; border: 1px solid var(--field); border-radius: 999px; background: white; box-shadow: 0 2px 8px #15102a1a; font-size: 13px; font-weight: 700; }
+.legend-pin { width: 18px; height: 18px; border-radius: 50%; background: var(--violet); box-shadow: inset 0 0 0 2px white, 0 0 0 1px var(--violet); }
+.legend-pin.venue { border-radius: 5px; background: var(--pink); box-shadow: inset 0 0 0 2px white, 0 0 0 1px var(--pink); }
+
+/* Pins: circle + play = music video spot, rounded square + ticket = concert venue */
+.filming-marker, .venue-marker { width: 30px; height: 30px; cursor: pointer; }
+/* Overlapping pins at this zoom (U4): a numbered pin that zooms in. Colour follows the pins it stands for. */
+.group-marker { width: 34px; height: 34px; cursor: pointer; }
+.group-marker .pin { width: 34px; height: 34px; background: var(--night); font-size: 14px; font-weight: 800; line-height: 1; }
+.group-marker.is-filming .pin { background: var(--violet); }
+.group-marker.is-venue .pin { border-radius: 10px; background: var(--pink); }
+.group-marker:hover .pin { transform: scale(1.12); }
+.group-marker:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 50%; }
+.pin { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid white; border-radius: 50%; background: var(--violet);
+  color: white; box-shadow: 0 3px 10px #15102a55; transition: transform .15s; }
+.venue-marker .pin { border-radius: 9px; background: var(--pink); }
+.pin-glyph { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.filming-marker .pin-glyph { fill: currentColor; stroke: none; margin-left: 2px; }
+.filming-marker:hover .pin, .venue-marker:hover .pin { transform: scale(1.12); }
+.is-selected .pin { transform: scale(1.4); background: var(--night); color: var(--lime); box-shadow: 0 0 0 5px #5b2ee055, 0 6px 18px #15102a66; }
+.venue-marker.is-selected .pin { box-shadow: 0 0 0 5px #e0186f55, 0 6px 18px #15102a66; }
+.pin-tag { display: none; position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%) scale(.72); transform-origin: left center; padding: 5px 10px; border-radius: 8px;
+  background: var(--night); color: white; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 12px #15102a44; }
+.is-selected .pin-tag { display: block; }
+.filming-marker:focus-visible, .venue-marker:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 50%; }
+.pin-tooltip { display: none; position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); padding: 5px 9px; border-radius: 8px;
+  background: var(--night); color: white; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 12px #15102a44; pointer-events: none; }
+.pin-tooltip::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--night); }
+.filming-marker:hover .pin-tooltip, .venue-marker:hover .pin-tooltip, .group-marker:hover .pin-tooltip,
+.filming-marker:focus-visible .pin-tooltip, .venue-marker:focus-visible .pin-tooltip, .group-marker:focus-visible .pin-tooltip { display: block; }
+.is-selected .pin-tooltip { display: none !important; }
+
+/* Several concerts at one venue: choice popup */
+.map-stage .maplibregl-popup-content { padding: 14px 16px; border-radius: 14px; box-shadow: var(--shadow); font: inherit; }
+.map-stage .maplibregl-popup-close-button { width: 28px; height: 28px; font-size: 18px; }
+.venue-popup { display: grid; gap: .4rem; color: var(--ink); }
+.venue-popup strong { font-size: 14px; }
+.venue-popup button { padding: .45rem .6rem; border: 1px solid #eab8cf; border-radius: 9px; background: var(--pink-soft); color: var(--pink-ink); font-weight: 700; text-align: left; }
+.venue-popup button:hover { border-color: var(--pink-ink); }
+
+@media (max-width: 700px) {
+  .map-stage .maplibregl-ctrl-top-right { display: none; }
+  .map-fullscreen { top: auto; bottom: calc(58px + 2.6rem); right: 10px; }
+  .map-legends { left: 10px; bottom: calc(58px + 1.8rem); }
+  .map-legend { height: 28px; font-size: 12px; }
+  .map-attribution { bottom: 58px; }
+  .map-message { bottom: calc(58px + 5.5rem); }
+}
